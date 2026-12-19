@@ -22,7 +22,8 @@ header { height:86px; padding:0 clamp(18px,4vw,64px); display:flex; align-items:
 .photo-viewer[open] { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); place-items:center; }
 .photo-viewer::backdrop { background:rgba(0,0,0,.87); }
 .photo-viewer img { display:block; max-width:100%; max-height:86vh; max-height:86dvh; width:auto; height:auto; object-fit:contain; }
-.photo-viewer-close { position:absolute; top:14px; right:18px; width:42px; height:42px; border:1px solid #ffffff80; border-radius:50%; background:#171717; color:#fff; font-size:26px; cursor:pointer; }
+.photo-viewer-close { position:absolute; top:14px; right:18px; display:grid; place-items:center; width:42px; height:42px; padding:0; border:0; border-radius:50%; background:#171717; color:#fff; cursor:pointer; }
+.photo-viewer-close svg { display:block; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; }
 .photo-viewer-close:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 body:has(.photo-viewer[open]) { overflow:hidden; }
 .slides { position:absolute; inset:0; }
@@ -30,8 +31,10 @@ body:has(.photo-viewer[open]) { overflow:hidden; }
 .slide.active { opacity:1; pointer-events:auto; }
 .slide img { position:absolute; left:50%; top:50%; display:block; width:auto; height:auto; max-width:90%; max-height:min(82%,66.6667vw); object-fit:contain; transform:translate(-50%,-50%); }
 .slide:nth-child(-n+2) img { transform:translate(-50%,-56%); }
-.arrow { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border:1px solid #1118; border-radius:50%; background:#ffffffd9; color:#111; font-size:27px; line-height:1; cursor:pointer; }
-.arrow:hover { background:#fff; border-color:#111; }
+.arrow { position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:46px; height:46px; padding:0; border:0; border-radius:50%; background:#ffffffd9; color:#111; cursor:pointer; }
+.arrow svg { display:block; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.arrow:hover { background:#fff; }
+.arrow:focus-visible { outline:2px solid #171717; outline-offset:3px; }
 .previous { left:22px; } .next { right:22px; }
 .dots { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); display:flex; gap:9px; }
 .dot { width:7px; height:7px; padding:0; border:0; border-radius:50%; background:#1115; cursor:pointer; }

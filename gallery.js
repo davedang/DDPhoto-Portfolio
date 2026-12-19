@@ -10,7 +10,7 @@ if (galleryPhotos.length && typeof HTMLDialogElement !== 'undefined') {
   closeButton.className = 'photo-viewer-close';
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', 'Close photo');
-  closeButton.textContent = '×';
+  closeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   viewer.append(photo, closeButton);
   document.body.append(viewer);
 
