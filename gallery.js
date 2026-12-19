@@ -6,12 +6,15 @@ if (galleryPhotos.length && typeof HTMLDialogElement !== 'undefined') {
   viewer.setAttribute('aria-label', 'Enlarged photo');
 
   const photo = document.createElement('img');
+  const frame = document.createElement('div');
+  frame.className = 'photo-frame';
+  frame.append(photo);
   const closeButton = document.createElement('button');
   closeButton.className = 'photo-viewer-close';
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', 'Close photo');
   closeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-  viewer.append(photo, closeButton);
+  viewer.append(frame, closeButton);
   document.body.append(viewer);
 
   let opener;
