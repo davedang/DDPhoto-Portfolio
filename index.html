@@ -6,43 +6,19 @@
   <meta name="theme-color" content="#fff">
   <meta name="description" content="DDPhoto motorsports photography.">
   <title>DDPhoto</title>
-  <style>
-    * { box-sizing:border-box; }
-    html, body { margin:0; min-height:100%; }
-    body { background:#fff; color:#1a1a1a; font-family:Arial,Helvetica,sans-serif; }
-    :root { --header-height:86px; }
-    header { height:var(--header-height); padding:0 clamp(18px,4vw,64px); display:flex; align-items:center; justify-content:space-between; background:#fff; }
-    .page-index { font-size:11px; letter-spacing:.14em; color:#686868; font-variant-numeric:tabular-nums; }
-    .logo { display:flex; align-items:center; justify-content:flex-end; }
-    .logo img { display:block; width:auto; height:auto; max-width:150px; max-height:48px; object-fit:contain; }
-    .carousel { position:relative; width:100%; height:calc(100vh - var(--header-height)); height:calc(100svh - var(--header-height)); min-height:0; background:#fff; overflow:hidden; }
-    .slides { position:absolute; inset:0; }
-    .slide { position:absolute; inset:0; display:grid; place-items:center; opacity:0; transition:opacity .55s ease; pointer-events:none; }
-    .slide.active { opacity:1; pointer-events:auto; }
-    .slide img { display:block; width:auto; height:auto; max-width:100%; max-height:min(100%, 66.6667vw); object-fit:contain; }
-    .arrow { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border:1px solid #1118; border-radius:50%; background:#ffffffd9; color:#111; font-size:27px; line-height:1; cursor:pointer; }
-    .arrow:hover { background:#fff; border-color:#111; }
-    .previous { left:22px; } .next { right:22px; }
-    .dots { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); display:flex; gap:9px; }
-    .dot { width:7px; height:7px; padding:0; border:0; border-radius:50%; background:#1115; cursor:pointer; }
-    .dot.active { background:#111; transform:scale(1.3); }
-    @media (max-width:600px) {
-      :root { --header-height:68px; }
-      header { padding:0 16px; }
-      .logo img { max-width:118px; max-height:38px; }
-      .arrow { width:39px; height:39px; }
-      .previous { left:12px; } .next { right:12px; }
-      .dots { bottom:14px; }
-    }
-    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="carousel.js" defer></script>
 </head>
 <body>
   <header>
-    <div class="page-index" aria-live="polite"><span id="current">01</span> <span aria-hidden="true">/</span> <span id="total">04</span></div>
-    <a class="logo" href="#home" aria-label="DDPhoto home"><img src="images/nav_logo_lg.png" alt="DDPhoto"></a>
+    <a class="logo" href="index.html" aria-label="DDPhoto home"><img src="images/nav_logo_lg.png" alt="DDPhoto"></a>
+    <nav class="category-nav" aria-label="Race categories">
+      <a href="imsa.html">IMSA</a>
+      <a href="ara.html">ARA</a>
+      <a href="wrc.html">WRC</a>
+    </nav>
   </header>
-  <main id="home" class="carousel" aria-label="DDPhoto photo carousel">
+  <main id="home" class="carousel" aria-label="DDPhoto gallery">
     <div class="slides">
       <div class="slide active"><img src="images/imsa1.jpg" alt="IMSA motorsports photograph"></div>
       <div class="slide"><img src="images/imsa2.jpg" alt="IMSA motorsports photograph" loading="lazy"></div>
@@ -53,32 +29,5 @@
     <button class="arrow next" type="button" aria-label="Next photo">›</button>
     <div class="dots" aria-label="Choose a photo"></div>
   </main>
-  <script>
-    const slides = [...document.querySelectorAll('.slide')];
-    const dots = document.querySelector('.dots');
-    const current = document.getElementById('current');
-    document.getElementById('total').textContent = String(slides.length).padStart(2, '0');
-    let active = 0;
-    slides.forEach((_, index) => {
-      const dot = document.createElement('button');
-      dot.className = `dot${index === 0 ? ' active' : ''}`;
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `Show photo ${index + 1}`);
-      dot.addEventListener('click', () => show(index));
-      dots.append(dot);
-    });
-    function show(index) {
-      active = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle('active', i === active));
-      [...dots.children].forEach((dot, i) => dot.classList.toggle('active', i === active));
-      current.textContent = String(active + 1).padStart(2, '0');
-    }
-    document.querySelector('.previous').addEventListener('click', () => show(active - 1));
-    document.querySelector('.next').addEventListener('click', () => show(active + 1));
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') show(active - 1);
-      if (event.key === 'ArrowRight') show(active + 1);
-    });
-  </script>
 </body>
 </html>
