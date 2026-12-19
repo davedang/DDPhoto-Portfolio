@@ -7,7 +7,7 @@
   <meta name="description" content="DDPhoto American Rally Association photography.">
   <title>ARA — DDPhoto</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="carousel.js" defer></script>
+  <script src="gallery.js" defer></script>
 </head>
 <body>
   <header>
@@ -18,13 +18,8 @@
       <a href="wrc.html">WRC</a>
     </nav>
   </header>
-  <main class="carousel" aria-label="ARA photo gallery">
-    <div class="slides">
-      <div class="slide active"><img src="images/ara1.jpg" alt="American Rally Association motorsports photograph"></div>
-    </div>
-    <button class="arrow previous" type="button" aria-label="Previous photo">‹</button>
-    <button class="arrow next" type="button" aria-label="Next photo">›</button>
-    <div class="dots" aria-label="Choose a photo"></div>
+  <main class="mosaic ara-mosaic" aria-label="ARA photo mosaic">
+    <figure class="mosaic-item"><a class="gallery-photo" href="images/ara1.jpg"><img src="images/ara1.jpg" alt="American Rally Association motorsports photograph"></a></figure>
   </main>
 </body>
 </html>
