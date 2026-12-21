@@ -16,7 +16,6 @@ header { height:86px; padding:0 clamp(18px,4vw,64px); display:flex; align-items:
 .mosaic-item img { display:block; width:100%; height:auto; }
 .gallery-photo { display:block; position:relative; overflow:hidden; cursor:zoom-in; }
 .photo-frame { display:block; position:relative; max-width:100%; }
-.gallery-photo::after, .photo-frame::after { content:""; position:absolute; left:clamp(3px,.75%,8px); bottom:clamp(3px,.75%,8px); width:clamp(20px,8%,54px); aspect-ratio:1; background:url("images/nav_logo_lg.png") center / contain no-repeat; filter:brightness(0) invert(1) drop-shadow(0 1px 2px #0006); opacity:.1; pointer-events:none; }
 .gallery-photo img { transition:transform .25s ease; }
 .gallery-photo:focus-visible { outline:2px solid #171717; outline-offset:3px; }
 @media (hover:hover) and (pointer:fine) {
